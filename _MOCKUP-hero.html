@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hero mockup — Abdulbasit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#181b1c;
+  --cream:#f1e5cf;
+  --accent:#2de6e0;
+  --accent-deep:#12b9b3;
+  --muted:rgba(241,229,207,.55);
+  --line:rgba(241,229,207,.12);
+  --font-display:'Archivo',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-mono:'Space Grotesk',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg);color:var(--cream);font-family:var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+
+/* ── ambient background: subtle grid + cyan glow ── */
+.hero-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(55% 45% at 50% 40%, rgba(45,230,224,.12), transparent 72%),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:100% 100%, 62px 62px, 62px 62px;
+  -webkit-mask-image:radial-gradient(120% 100% at 50% 45%, #000 55%, transparent 100%);
+          mask-image:radial-gradient(120% 100% at 50% 45%, #000 55%, transparent 100%);
+}
+
+/* ── shell ── */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  padding:clamp(18px,3vw,34px) clamp(20px,5vw,60px);
+  overflow:hidden;
+}
+
+/* ── nav ── */
+.nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.logo{font-family:var(--font-display);font-weight:800;font-size:1.25rem;letter-spacing:.02em;display:flex;align-items:center;gap:9px;}
+.logo .mk{width:12px;height:12px;border-radius:3px;background:var(--accent);box-shadow:0 0 16px var(--accent);}
+.nav-links{display:flex;gap:clamp(16px,2vw,34px);font-size:.95rem;font-weight:300;}
+.nav-links a{opacity:.75;transition:opacity .3s, color .3s;}
+.nav-links a:hover{opacity:1;color:var(--accent);}
+.nav-cta{font-family:var(--font-mono);font-weight:600;font-size:.9rem;color:var(--bg);background:var(--accent);
+  padding:10px 20px;border-radius:999px;transition:transform .3s, box-shadow .3s;}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(45,230,224,.35);}
+
+/* ── hero body ── */
+.hero-inner{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.eyebrow{
+  font-family:var(--font-mono);font-weight:500;
+  font-size:clamp(.7rem,.35vw+.62rem,.92rem);
+  letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+  display:inline-flex;align-items:center;gap:12px;margin-bottom:clamp(46px,7vw,92px);
+}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);}
+
+/* name + photo overlap */
+.name-wrap{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;}
+.hero-name{
+  font-family:var(--font-display);font-weight:800;text-transform:uppercase;
+  line-height:.85;letter-spacing:-.02em;
+  font-size:clamp(3.1rem,13.2vw,12.5rem);
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;
+}
+.hero-name .l2{color:var(--accent);}
+.hero-photo{
+  position:absolute;left:50%;bottom:-1%;
+  transform:translateX(-50%);
+  width:clamp(205px,28vw,415px);
+  height:auto;z-index:2;
+  filter:drop-shadow(0 24px 60px rgba(0,0,0,.55));
+  pointer-events:none;
+}
+
+.tagline{
+  max-width:640px;margin:clamp(26px,4vw,44px) auto 0;
+  font-size:clamp(1.02rem,.55vw+.9rem,1.4rem);font-weight:300;line-height:1.5;color:rgba(241,229,207,.8);
+}
+.tagline b{font-weight:600;color:var(--cream);}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:clamp(24px,3vw,36px);}
+.btn{font-family:var(--font-mono);font-weight:600;font-size:.98rem;padding:14px 28px;border-radius:999px;transition:transform .3s,box-shadow .3s,background .3s,color .3s;}
+.btn-primary{background:var(--accent);color:var(--bg);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(45,230,224,.35);}
+.btn-ghost{border:1px solid var(--line);color:var(--cream);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ── HUD-teaser footer ── */
+.hero-foot{
+  position:relative;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:clamp(.66rem,.3vw+.6rem,.82rem);
+  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  padding-top:20px;border-top:1px solid var(--line);
+}
+.hero-foot .status{display:inline-flex;align-items:center;gap:9px;color:var(--cream);}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);position:relative;}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--accent);animation:pulse 2s ease-out infinite;}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+.scroll-cue{display:inline-flex;align-items:center;gap:8px;}
+.scroll-cue .bar{width:1px;height:26px;background:linear-gradient(var(--accent),transparent);animation:scrollpulse 1.8s ease-in-out infinite;}
+@keyframes scrollpulse{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ── responsive ── */
+@media (max-width:1023px){
+  .hero-photo{width:clamp(200px,38vw,360px);}
+}
+@media (max-width:760px){
+  .nav-links{display:none;}
+  .hero-bg{background-size:100% 100%, 44px 44px, 44px 44px;}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;margin-bottom:clamp(84px,24vw,104px);}
+  .eb-sec{display:none;}
+  .hero-name{font-size:clamp(1.9rem,11.5vw,4.2rem);line-height:.9;letter-spacing:-.03em;}
+  .hero-photo{width:clamp(148px,42vw,250px);bottom:0;}
+  .hero-foot{justify-content:center;gap:12px 22px;text-align:center;}
+  .hero-foot .scroll-cue{width:100%;justify-content:center;}
+}
+@media (min-width:2200px){
+  .hero-inner{max-width:2200px;margin:0 auto;}
+}
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <!-- nav (minimal, for context) -->
+  <nav class="nav">
+    <div class="logo"><span class="mk"></span> a.b</div>
+    <div class="nav-links">
+      <a href="#">Work</a>
+      <a href="#">About</a>
+      <a href="#">Reviews</a>
+      <a href="#">Contact</a>
+    </div>
+    <a href="#" class="nav-cta">Let's talk ↗</a>
+  </nav>
+
+  <!-- hero -->
+  <div class="hero-inner">
+    <p class="eyebrow"><span class="dot"></span> Sr. Product Designer <span class="eb-sec">&nbsp;·&nbsp; Intuitive digital experiences</span></p>
+
+    <div class="name-wrap">
+      <h1 class="hero-name">
+        <span class="l1">Abdulbasit</span>
+        <span class="l2">Shamim</span>
+      </h1>
+      <img class="hero-photo" src="edited%20image%205.png" alt="Abdulbasit Shamim">
+    </div>
+
+    <p class="tagline">I turn complex problems into <b>simple, intuitive experiences</b> — designing for web, mobile &amp; multi-platform products.</p>
+
+    <div class="hero-actions">
+      <a href="#" class="btn btn-primary">View my work</a>
+      <a href="#" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+
+  <!-- HUD-teaser footer -->
+  <div class="hero-foot">
+    <span class="status"><span class="pulse"></span> Available for work</span>
+    <span>Based in Pakistan</span>
+    <span class="clock" id="clock">—</span>
+    <span class="scroll-cue"><span class="bar"></span> Scroll</span>
+  </div>
+</section>
+
+<script>
+(function(){
+  var el=document.getElementById('clock');
+  function tick(){
+    var d=new Date();
+    var t=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    el.textContent=t+' PKT';
+    requestAnimationFrame(function(){}); // no-op
+    setTimeout(tick,1000);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>

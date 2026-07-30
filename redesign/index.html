@@ -1,129 +1,757 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="dark light">
 <title>Abdulbasit Shamim — Product Designer</title>
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png?v=5">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Denk+One&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Denk+One&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=84">
 </head>
 <body>
+<a href="#home" class="skip-link">Skip to content</a>
+<!-- ═══════════════════ AMBIENT BACKGROUND: 3D scroll-driven star field (decorative, no scroll hijack) ═══════════════════ -->
+<canvas class="star-canvas" id="starCanvas" aria-hidden="true"></canvas>
 
-<!-- ═══════════════════ THEME TOGGLE (fixed top-right) ═══════════════════ -->
-<button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
-  <span class="theme-icon" aria-hidden="true">
-    <svg class="icon-for-dark" width="21" height="21" viewBox="0 0 21 21" fill="none"><path d="M19.75 12.3284C18.5503 12.9689 17.1801 13.3321 15.7251 13.3321C10.9991 13.3321 7.16792 9.5009 7.16792 4.77485C7.16792 3.31986 7.53105 1.94968 8.17163 0.75C3.91765 1.74698 0.75 5.56513 0.75 10.1231C0.75 15.4399 5.0601 19.75 10.3769 19.75C14.9349 19.75 18.753 16.5824 19.75 12.3284Z" stroke="#F1E5CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <svg class="icon-for-light" width="21" height="21" viewBox="0 0 21 21" fill="none"><path d="M19.75 12.3284C18.5503 12.9689 17.1801 13.3321 15.7251 13.3321C10.9991 13.3321 7.16792 9.5009 7.16792 4.77485C7.16792 3.31986 7.53105 1.94968 8.17163 0.75C3.91765 1.74698 0.75 5.56513 0.75 10.1231C0.75 15.4399 5.0601 19.75 10.3769 19.75C14.9349 19.75 18.753 16.5824 19.75 12.3284Z" stroke="#181B1C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </span>
-  <span class="toggle-track"><span class="toggle-dot"></span></span>
-  <span class="theme-icon" aria-hidden="true">
-    <svg class="icon-for-dark" width="21" height="21" viewBox="0 0 21 21" fill="none"><path d="M15.5263 10.2504C15.5263 13.1652 13.1633 15.5282 10.2485 15.5282C7.33365 15.5282 4.9707 13.1652 4.9707 10.2504C4.9707 7.3356 7.33365 4.97266 10.2485 4.97266C13.1633 4.97266 15.5263 7.3356 15.5263 10.2504Z" stroke="#F1E5CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.3816 1.01389H10.2497M10.3811 19.4861H10.2492M19.4861 10.3819V10.25M1.01389 10.3819V10.25M16.8738 3.81215L16.7805 3.71885M3.81165 16.8736L3.71835 16.7803M16.6875 16.8742L16.7807 16.7809M3.62564 3.81238L3.71893 3.71909" stroke="#F1E5CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <svg class="icon-for-light" width="21" height="21" viewBox="0 0 21 21" fill="none"><path d="M15.5263 10.2504C15.5263 13.1652 13.1633 15.5282 10.2485 15.5282C7.33365 15.5282 4.9707 13.1652 4.9707 10.2504C4.9707 7.3356 7.33365 4.97266 10.2485 4.97266C13.1633 4.97266 15.5263 7.3356 15.5263 10.2504Z" stroke="#181B1C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.3816 1.01389H10.2497M10.3811 19.4861H10.2492M19.4861 10.3819V10.25M1.01389 10.3819V10.25M16.8738 3.81215L16.7805 3.71885M3.81165 16.8736L3.71835 16.7803M16.6875 16.8742L16.7807 16.7809M3.62564 3.81238L3.71893 3.71909" stroke="#181B1C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </span>
-</button>
+<!-- ═══════════════════ SECTION: PAGE LOADER ═══════════════════ -->
+<div class="loader" id="pageLoader">
+  <div class="loader-inner">
+    <p class="loader-name" id="loaderName" aria-label="Abdulbasit Shamim">
+      <span>A</span><span>b</span><span>d</span><span>u</span><span>l</span><span>b</span><span>a</span><span>s</span><span>i</span><span>t</span><span class="loader-space"></span><span>S</span><span>h</span><span>a</span><span>m</span><span>i</span><span>m</span>
+    </p>
+    <p class="loader-role-row">
+      <span class="loader-role" data-i18n="loader.role">Sr. Product Designer</span>
+      <span class="loader-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+    </p>
+  </div>
+</div>
+<div class="circle-reveal" id="circleReveal" aria-hidden="true"></div>
+<div class="theme-circle-reveal" id="themeCircleReveal" aria-hidden="true"></div>
+<div class="theme-circle-reveal lang-circle-reveal" id="langCircleReveal" aria-hidden="true"></div>
 
-<!-- ═══════════════════ SECTION: HEADER ═══════════════════ -->
-<header class="header" id="home">
-  <!-- live experience timer (top-left) -->
+<!-- ═══════════════════ TOP BAR (fixed, blurred — experience timer + theme toggle) ═══════════════════ -->
+<div class="top-bar">
   <div class="exp-timer">
-    <span class="exp-label">Designing for</span>
+    <span class="exp-label" data-i18n="topbar.designingFor">Designing for</span>
     <span class="exp-time" id="expTime">—</span>
   </div>
 
+  <div class="top-bar-actions">
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
+    <span class="toggle-badge" aria-hidden="true">
+      <svg class="icon-for-dark" width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M18.3 8.9C17.4 9.2 16.5 9.4 15.5 9.4C11.4 9.4 8.1 6.1 8.1 2C8.1 1.6 8.1 1.2 8.2 0.8C4.8 1.9 2.4 5.1 2.4 8.9C2.4 13.6 6.2 17.4 10.9 17.4C14.4 17.4 17.4 15.3 18.7 12.3C18.9 11.9 19 11.5 19.1 11C19.1 10.9 18.4 8.7 18.3 8.9Z" fill="url(#moonGrad)"/>
+        <path d="M4.8 21.5C3 21.5 1.5 20 1.5 18.2C1.5 16.5 2.8 15.1 4.4 15C4.9 12.7 6.9 11 9.3 11C11.6 11 13.6 12.6 14.2 14.8C16.4 15 18.1 16.9 18.1 19.1C18.1 20.5 17 21.5 15.6 21.5H4.8Z" fill="#FFFFFF"/>
+        <defs><linearGradient id="moonGrad" x1="2.4" y1="0.8" x2="19.1" y2="17.4" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE49A"/><stop offset="1" stop-color="#F5A623"/></linearGradient></defs>
+      </svg>
+      <svg class="icon-for-light" width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <circle cx="11.5" cy="8" r="4.6" fill="#FFC94A"/>
+        <g stroke="#FFC94A" stroke-width="1.3" stroke-linecap="round">
+          <path d="M11.5 0.8V2.4"/><path d="M18.9 3.1L17.8 4.2"/><path d="M4.1 3.1L5.2 4.2"/><path d="M20 8H18.4"/><path d="M4.6 8H3"/>
+        </g>
+        <path d="M4.8 21.5C3 21.5 1.5 20 1.5 18.2C1.5 16.5 2.8 15.1 4.4 15C4.9 12.7 6.9 11 9.3 11C11.6 11 13.6 12.6 14.2 14.8C16.4 15 18.1 16.9 18.1 19.1C18.1 20.5 17 21.5 15.6 21.5H4.8Z" fill="#FFFFFF"/>
+      </svg>
+    </span>
+    <span class="toggle-label" aria-hidden="true">
+      <span class="label-for-dark">Dark</span>
+      <span class="label-for-light">Light</span>
+    </span>
+  </button>
+
+  <div class="lang-dropdown" id="langDropdown">
+    <button type="button" class="lang-dropdown-trigger" id="langTrigger" aria-haspopup="listbox" aria-expanded="false" data-i18n-attr="aria-label:langToggle.ariaLabel" aria-label="Switch language">
+      <svg class="lang-globe-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9s1.3-6.5 3.8-9Z" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+      <span class="lang-dropdown-value" id="langValue">English</span>
+      <svg class="lang-select-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <ul class="lang-dropdown-list" id="langList" role="listbox" tabindex="-1" hidden>
+      <li class="lang-dropdown-option" role="option" data-value="en" aria-selected="true">English</li>
+      <li class="lang-dropdown-option" role="option" data-value="ur" aria-selected="false" lang="ur" dir="rtl">اردو</li>
+      <li class="lang-dropdown-option" role="option" data-value="es" aria-selected="false" lang="es">Español</li>
+      <li class="lang-dropdown-option" role="option" data-value="fr" aria-selected="false" lang="fr">Français</li>
+      <li class="lang-dropdown-option" role="option" data-value="ar" aria-selected="false" lang="ar" dir="rtl">العربية</li>
+      <li class="lang-dropdown-option" role="option" data-value="zh" aria-selected="false" lang="zh">中文</li>
+    </ul>
+  </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SECTION: HEADER ═══════════════════ -->
+<header class="header" id="home">
   <div class="header-inner">
     <!-- centered photo in a rounded shape -->
     <div class="header-photo">
-      <img src="assets/abdulbasit-photo.png" alt="Abdulbasit Shamim" fetchpriority="high" width="600" height="720" />
+      <img src="assets/abdulbasit-photo.webp?v=6" alt="Abdulbasit Shamim" fetchpriority="high" width="1000" height="1098" />
     </div>
 
     <h1 class="header-name">Abdulbasit Shamim</h1>
 
-    <!-- typewriter rotating roles -->
-    <p class="header-role"><span id="twRole" class="tw-role"></span><span class="tw-caret" aria-hidden="true"></span></p>
+    <!-- rotating roles: same roll effect as the dock nav hover, timer-driven instead of hover-driven -->
+    <p class="header-role"><span class="roll"><span class="roll-inner" id="roleRollInner"><span data-i18n="hero.role1">Product Designer</span><span data-i18n="hero.role2">UI/UX Designer</span></span></span></p>
 
     <!-- bio -->
-    <p class="header-bio">I'm a Senior product designer with several years of experience creating intuitive, impactful digital experiences. I blend innovation and functionality to design for web, mobile, and multi-platform products.</p>
+    <p class="header-bio" data-i18n="hero.bio">I'm a Senior product designer with several years of experience creating intuitive, impactful digital experiences. I blend innovation and functionality to design for web, mobile, and multi-platform products.</p>
 
     <!-- social icons -->
     <div class="header-socials">
-      <a class="soc soc-linkedin" href="https://www.linkedin.com/in/abdulbasit-shamim/" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <a class="soc soc-linkedin" href="https://www.linkedin.com/in/abdulbasit-shamim/" target="_blank" rel="noopener" aria-label="LinkedIn" data-cursor="Visit ↗" data-i18n-attr="data-cursor:hero.cursorVisit">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M4.98 3.5C4.98 4.6 4.1 5.5 3 5.5S1 4.6 1 3.5 1.9 1.5 3 1.5s1.98.9 1.98 2zM1 8.98h4V23H1V8.98zM8.5 8.98h3.8v1.98h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.5c0-1.55-.03-3.55-2.17-3.55-2.17 0-2.5 1.7-2.5 3.44V23h-4V8.98z"/></svg>
       </a>
-      <a class="soc soc-dribbble" href="https://dribbble.com/Abdul_basit98" target="_blank" rel="noopener" aria-label="Dribbble">
+      <a class="soc soc-dribbble" href="https://dribbble.com/Abdul_basit98" target="_blank" rel="noopener" aria-label="Dribbble" data-cursor="Visit ↗" data-i18n-attr="data-cursor:hero.cursorVisit">
         <svg viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.3379 18.3896C17.5329 19.4656 17.6439 20.5558 17.665 21.6504V21.6514C17.7068 23.7305 17.4231 25.8025 16.8281 27.7939C16.1449 27.9171 15.4532 27.987 14.7588 27.9971H14.752C12.5928 28.0419 10.4577 27.5619 8.52832 26.6016C10.5719 23.0334 13.6461 20.1736 17.3379 18.3896ZM25.6953 16.4053C26.4161 16.3893 27.1369 16.4171 27.8545 16.4844C27.5515 18.5102 26.7925 20.4429 25.6309 22.1348C24.56 23.6944 23.175 25.0076 21.5693 25.9951C21.774 24.7553 21.8857 23.5019 21.8975 22.2451L21.8945 21.5713C21.867 20.0186 21.6901 18.4733 21.3711 16.9551C22.786 16.6166 24.234 16.4309 25.6904 16.4053H25.6953ZM15.2051 12.373C15.5482 12.9949 15.856 13.6355 16.127 14.292C11.516 16.3554 7.65085 19.7945 5.06445 24.1416C3.87637 22.9833 2.91113 21.6144 2.21973 20.1025C1.49935 18.5273 1.09013 16.8289 1.01367 15.1006L1.00293 14.7539C0.999441 14.5684 0.998346 14.384 1.00195 14.2012C2.51138 14.4612 4.04204 14.5796 5.57422 14.5518L5.5752 14.5527C8.90392 14.4938 12.1804 13.7481 15.2051 12.373ZM24.2998 5.22559C26.1382 7.16437 27.3602 9.60455 27.8105 12.2373C27.0799 12.1848 26.3469 12.1627 25.6143 12.1748H25.6133C23.7642 12.2071 21.926 12.451 20.1338 12.8994C19.7693 12.0041 19.3527 11.1311 18.8867 10.2842C20.9365 8.88248 22.7626 7.17799 24.2998 5.22559ZM6.22852 3.83398C8.71724 5.04291 10.9326 6.74027 12.7432 8.82324C10.4453 9.76692 7.98914 10.2786 5.49805 10.3223H5.49707C4.24453 10.3452 2.99301 10.2504 1.75879 10.04C2.62566 7.58888 4.17684 5.4363 6.22852 3.83398ZM10.7432 1.53613C12.3622 1.06544 14.0578 0.901456 15.7422 1.05762C17.5712 1.22724 19.3443 1.77019 20.9531 2.64941C19.6907 4.23293 18.2037 5.62212 16.54 6.77441C14.8995 4.73006 12.9428 2.96179 10.7432 1.53613Z" stroke="#E64C86" stroke-width="2" stroke-linejoin="round"/></svg>
       </a>
-      <a class="soc soc-behance" href="https://www.behance.net/abdulbashamim" target="_blank" rel="noopener" aria-label="Behance"><span class="behance-word">Bē</span></a>
+      <a class="soc soc-behance" href="https://www.behance.net/abdulbashamim" target="_blank" rel="noopener" aria-label="Behance" data-cursor="Visit ↗" data-i18n-attr="data-cursor:hero.cursorVisit"><span class="behance-word">Bē</span></a>
     </div>
   </div>
 </header>
 
-<!-- star symbol (reused by the slider) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 32 32"><path d="M15.412 1.488 Q16.000 0.000 16.588 1.488 L18.884 7.304 Q19.471 8.792 21.001 8.324 L26.979 6.493 Q28.509 6.024 27.712 7.411 L24.597 12.833 Q23.799 14.220 25.120 15.124 L30.279 18.656 Q31.599 19.560 30.017 19.802 L23.836 20.746 Q22.255 20.988 22.371 22.584 L22.826 28.820 Q22.942 30.416 21.767 29.330 L17.175 25.086 Q16.000 24.000 14.825 25.086 L10.233 29.330 Q9.058 30.416 9.174 28.820 L9.629 22.584 Q9.745 20.988 8.164 20.746 L1.983 19.802 Q0.401 19.560 1.721 18.656 L6.880 15.124 Q8.201 14.220 7.403 12.833 L4.288 7.411 Q3.491 6.024 5.021 6.493 L10.999 8.324 Q12.529 8.792 13.116 7.304 Z"/></symbol></svg>
+<!-- reusable star symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 32 32"><path d="M15.412 1.488 Q16.000 0.000 16.588 1.488 L18.884 7.304 Q19.471 8.792 21.001 8.324 L26.979 6.493 Q28.509 6.024 27.712 7.411 L24.597 12.833 Q23.799 14.220 25.120 15.124 L30.279 18.656 Q31.599 19.560 30.017 19.802 L23.836 20.746 Q22.255 20.988 22.371 22.584 L22.826 28.820 Q22.942 30.416 21.767 29.330 L17.175 25.086 Q16.000 24.000 14.825 25.086 L10.233 29.330 Q9.058 30.416 9.174 28.820 L9.629 22.584 Q9.745 20.988 8.164 20.746 L1.983 19.802 Q0.401 19.560 1.721 18.656 L6.880 15.124 Q8.201 14.220 7.403 12.833 L4.288 7.411 Q3.491 6.024 5.021 6.493 L10.999 8.324 Q12.529 8.792 13.116 7.304 Z"/></symbol>
+  <symbol id="rating-star" viewBox="0 0 36 36"><path fill="currentColor" d="M19.7423 3.09115C18.9773 1.73386 17.0227 1.73386 16.2577 3.09115L12.7362 9.33894C12.4508 9.84529 11.9592 10.2024 11.3894 10.3174L4.35924 11.7359C2.83198 12.044 2.22799 13.9029 3.28244 15.0499L8.13623 20.3298C8.52961 20.7577 8.71737 21.3355 8.65064 21.913L7.82725 29.0374C7.64837 30.5852 9.22964 31.734 10.6463 31.0856L17.1677 28.1009C17.6962 27.859 18.3038 27.859 18.8323 28.1009L25.3537 31.0856C26.7704 31.734 28.3516 30.5852 28.1728 29.0374L27.3494 21.9129C27.2826 21.3355 27.4704 20.7577 27.8638 20.3298L32.7176 15.0499C33.772 13.9029 33.168 12.044 31.6408 11.7359L24.6105 10.3174C24.0408 10.2024 23.5492 9.84529 23.2638 9.33894L19.7423 3.09115Z"/></symbol>
+</svg>
 
 <!-- ═══════════════════ SECTION: SERVICES SLIDER ═══════════════════ -->
 <section class="services-slider" id="services">
   <div class="services-track">
     <div class="services-half">
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Website</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Mobile App</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Web App</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Dashboards</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Landing Pages</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Prototypes</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Wireframes</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">AI-Assisted Designs</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.website">Website</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.mobileApp">Mobile App</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.webApp">Web App</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.dashboards">Dashboards</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.landingPages">Landing Pages</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.prototypes">Prototypes</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.wireframes">Wireframes</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.aiDesigns">AI-Assisted Designs</span></div>
     </div>
     <div class="services-half" aria-hidden="true">
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Website</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Mobile App</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Web App</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Dashboards</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Landing Pages</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Prototypes</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">Wireframes</span></div>
-      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label">AI-Assisted Designs</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.website">Website</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.mobileApp">Mobile App</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.webApp">Web App</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.dashboards">Dashboards</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.landingPages">Landing Pages</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.prototypes">Prototypes</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.wireframes">Wireframes</span></div>
+      <div class="service-item"><svg class="service-star"><use href="#star"/></svg><span class="service-label" data-i18n="services.aiDesigns">AI-Assisted Designs</span></div>
     </div>
   </div>
 </section>
 
 <!-- ═══════════════════ SECTION: BRAND HEADING ═══════════════════ -->
 <section class="brand-heading" id="brand">
-  <h2 class="brand-title reveal">Building Brands &amp; Creating Memorable Design Experiences</h2>
+  <h2 class="brand-title reveal" data-i18n-html="brand.title">Building Brands &amp; Creating<br>Memorable Design Experiences</h2>
 </section>
 
 <!-- ═══════════════════ SECTION: ABOUT ═══════════════════ -->
 <section class="about-section" id="about">
   <div class="about-grid">
     <div class="about-card about-left reveal">
-      <h2 class="about-title" id="aboutTitle">About Me</h2>
-      <p class="about-text type-text">I am a user-focused Senior Product Designer with several years of experience shaping impactful digital experiences. With a knack for combining innovation with functionality, I specialize in crafting designs that captivate users while meeting business goals. My expertise lies in turning complex challenges into intuitive interfaces for web, mobile, web-apps and multiple platforms, leveraging tools like wireframes, prototypes, and design systems.</p>
-      <p class="about-text type-text">Working closely with teams to bring concepts to life. My mission is to design experiences that leave a lasting impression, blending usability with stunning visuals to delight and engage users.</p>
+      <h2 class="about-title" id="aboutTitle" data-i18n="about.title">About Me</h2>
+      <p class="about-text type-text" data-i18n="about.p1">I am a user-focused Senior Product Designer with several years of experience shaping impactful digital experiences. With a knack for combining innovation with functionality, I specialize in crafting designs that captivate users while meeting business goals. My expertise lies in turning complex challenges into intuitive interfaces for web, mobile, web-apps and multiple platforms, leveraging tools like wireframes, prototypes, and design systems.</p>
+      <p class="about-text type-text" data-i18n="about.p2">Working closely with teams to bring concepts to life. My mission is to design experiences that leave a lasting impression, blending usability with stunning visuals to delight and engage users.</p>
     </div>
     <div class="about-card about-right reveal reveal-delay">
-      <div class="about-photo-wrap"><img src="assets/about-photo.webp" alt="Abdulbasit Shamim" loading="lazy" width="500" height="500"></div>
+      <div class="about-photo-wrap"><img src="assets/about-photo-sketch.webp?v=5" alt="Abdulbasit Shamim — portrait photo" data-i18n-attr="alt:about.photoAlt" loading="lazy" decoding="async" width="1000" height="1000"></div>
     </div>
   </div>
 </section>
 
+<!-- ═══════════════════ SECTION: READ THIS FIRST ═══════════════════ -->
+<section class="readfirst-section" id="highlight">
+  <div class="readfirst-track reveal">
+    <div class="readfirst-group">
+      <span class="readfirst-badge">
+        <span class="readfirst-badge-text" data-i18n="highlight.badge">Read This First</span>
+        <svg class="readfirst-sparkle" viewBox="0 0 32 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12.5 2C13 6 14.5 9 18.5 10.5C14.5 12 13 15 12.5 19C12 15 10.5 12 6.5 10.5C10.5 9 12 6 12.5 2Z" fill="#8B68CB"/>
+          <path d="M23 15C23.3 17 24.2 18.5 26.5 19.3C24.2 20.1 23.3 21.6 23 23.6C22.7 21.6 21.8 20.1 19.5 19.3C21.8 18.5 22.7 17 23 15Z" fill="#8B68CB"/>
+        </svg>
+      </span>
+      <span class="readfirst-msg" data-i18n="highlight.msg">Don't Miss Out! Check Out Our Creative Solutions</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: IMAGES (work collage) ═══════════════════ -->
+<section class="images-section" id="work">
+  <div class="work-collage-img reveal">
+    <img src="assets/work/images-section-collage.webp" alt="Selected UI design work — chat app, dashboard, kanban board, mobile apps, and NFT landing page mockups" data-i18n-attr="alt:work.collageAlt" loading="lazy" decoding="async" width="1364" height="1015">
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: STATS ═══════════════════ -->
+<section class="stats-section" id="stats">
+  <div class="stats-grid">
+    <div class="stat-card reveal">
+      <span class="stat-number" data-count="5" data-suffix="+">0+</span>
+      <span class="stat-label" data-i18n-html="stats.label1">Years Of Experience<br>In UI/UX Role</span>
+    </div>
+    <div class="stat-card reveal reveal-delay">
+      <span class="stat-number" data-count="20" data-suffix="+">0+</span>
+      <span class="stat-label" data-i18n-html="stats.label2">Projects Completed<br>In Web, Mobile, Web-App</span>
+    </div>
+    <div class="stat-card reveal">
+      <span class="stat-number" data-count="70" data-suffix="%">0%</span>
+      <span class="stat-label" data-i18n-html="stats.label3">User Satisfaction<br>Improved</span>
+    </div>
+    <div class="stat-card reveal reveal-delay">
+      <span class="stat-number" data-count="100" data-suffix="%">0%</span>
+      <span class="stat-label" data-i18n-html="stats.label4">Client Satisfaction<br>And Growing</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: PROJECTS (stacking sticky cards) ═══════════════════ -->
+<section class="projects-section" id="projects">
+  <div class="project-stack">
+    <!-- Card 1: HR System (the only project with a real case-study overlay) -->
+    <div class="project-card project-stack-card" data-project="hr-system">
+      <div class="project-card-media">
+        <img src="assets/work/hr-system-case-study.webp" alt="HR System case study" loading="lazy" decoding="async" width="553" height="1399">
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-tags">
+          <span class="tag-pill" data-i18n="tags.productDesign">Product Design</span>
+          <span class="tag-pill" data-i18n="tags.webApp">Web App</span>
+        </div>
+        <h3 class="project-card-title" data-i18n="projects.title1">HR System</h3>
+        <p class="project-card-sub" data-i18n="projects.sub1">Enterprise HR platform — from research to a shipped design system.</p>
+        <button type="button" class="project-expand project-card-cta" data-cursor="View" aria-label="View HR System case study">
+          <span data-i18n="projects.viewCta">View Case Study</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 2: Gym Landing Page -->
+    <div class="project-card project-stack-card">
+      <div class="project-card-media">
+        <img src="assets/projects/gym-landing-page.jpg" alt="Gym Landing Page" loading="lazy" decoding="async" width="756" height="900">
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-tags"><span class="tag-pill" data-i18n="tags.landingPage">Landing Page</span><span class="tag-pill" data-i18n="tags.uiDesign">UI Design</span></div>
+        <h3 class="project-card-title" data-i18n="projects.title2">Gym Landing Page</h3>
+        <p class="project-card-sub" data-i18n="projects.sub2">Fitness landing page built to turn visitors into members.</p>
+        <button type="button" class="project-card-cta" aria-label="View Gym Landing Page case study (coming soon)">
+          <span data-i18n="projects.viewCta">View Case Study</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="project-in-progress" aria-hidden="true"><svg class="project-in-progress-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="projects.inProgress">In Progress</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 3: Speedy Car Rental -->
+    <div class="project-card project-stack-card">
+      <div class="project-card-media">
+        <img src="assets/projects/speedy-car-rental.jpg" alt="Speedy Car Rental" loading="lazy" decoding="async" width="857" height="900">
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-tags"><span class="tag-pill" data-i18n="tags.mobileApp">Mobile App</span><span class="tag-pill" data-i18n="tags.uiDesign">UI Design</span></div>
+        <h3 class="project-card-title" data-i18n="projects.title3">Speedy Car Rental</h3>
+        <p class="project-card-sub" data-i18n="projects.sub3">Car rental app that makes booking a ride effortless.</p>
+        <button type="button" class="project-card-cta" aria-label="View Speedy Car Rental case study (coming soon)">
+          <span data-i18n="projects.viewCta">View Case Study</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="project-in-progress" aria-hidden="true"><svg class="project-in-progress-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="projects.inProgress">In Progress</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 4: E-Learning Academy -->
+    <div class="project-card project-stack-card">
+      <div class="project-card-media">
+        <img src="assets/projects/elearning-academy.jpg" alt="E-Learning Academy" loading="lazy" decoding="async" width="900" height="584">
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-tags"><span class="tag-pill" data-i18n="tags.webApp">Web App</span><span class="tag-pill" data-i18n="tags.dashboard">Dashboard</span></div>
+        <h3 class="project-card-title" data-i18n="projects.title4">E-Learning Academy</h3>
+        <p class="project-card-sub" data-i18n="projects.sub4">Learning management dashboard for modern academies.</p>
+        <button type="button" class="project-card-cta" aria-label="View E-Learning Academy case study (coming soon)">
+          <span data-i18n="projects.viewCta">View Case Study</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="project-in-progress" aria-hidden="true"><svg class="project-in-progress-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="projects.inProgress">In Progress</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 5: Ticketing System -->
+    <div class="project-card project-stack-card">
+      <div class="project-card-media">
+        <img src="assets/projects/ticketing-system.jpg" alt="Ticketing System" loading="lazy" decoding="async" width="900" height="640">
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-tags"><span class="tag-pill" data-i18n="tags.dashboard">Dashboard</span><span class="tag-pill" data-i18n="tags.webApp">Web App</span></div>
+        <h3 class="project-card-title" data-i18n="projects.title5">Ticketing System</h3>
+        <p class="project-card-sub" data-i18n="projects.sub5">Recruitment ATS that turns hiring chaos into a clear pipeline.</p>
+        <button type="button" class="project-card-cta" aria-label="View Ticketing System case study (coming soon)">
+          <span data-i18n="projects.viewCta">View Case Study</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="project-in-progress" aria-hidden="true"><svg class="project-in-progress-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="projects.inProgress">In Progress</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 6: Education Service -->
+    <div class="project-card project-stack-card">
+      <div class="project-card-media">
+        <img src="assets/projects/education-service.jpg" alt="Education Service" loading="lazy" decoding="async" width="911" height="900">
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-tags"><span class="tag-pill" data-i18n="tags.mobileApp">Mobile App</span><span class="tag-pill" data-i18n="tags.uiDesign">UI Design</span></div>
+        <h3 class="project-card-title" data-i18n="projects.title6">Education Service</h3>
+        <p class="project-card-sub" data-i18n="projects.sub6">Personalized learning app with real-time progress tracking.</p>
+        <button type="button" class="project-card-cta" aria-label="View Education Service case study (coming soon)">
+          <span data-i18n="projects.viewCta">View Case Study</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="project-in-progress" aria-hidden="true"><svg class="project-in-progress-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="projects.inProgress">In Progress</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 7: Real Estate -->
+    <div class="project-card project-stack-card">
+      <div class="project-card-media">
+        <img src="assets/projects/real-estate.jpg" alt="Real Estate" loading="lazy" decoding="async" width="922" height="900">
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-tags"><span class="tag-pill" data-i18n="tags.landingPage">Landing Page</span><span class="tag-pill" data-i18n="tags.webDesign">Web Design</span></div>
+        <h3 class="project-card-title" data-i18n="projects.title7">Real Estate</h3>
+        <p class="project-card-sub" data-i18n="projects.sub7">Property discovery site built on trust and smart search.</p>
+        <button type="button" class="project-card-cta" aria-label="View Real Estate case study (coming soon)">
+          <span data-i18n="projects.viewCta">View Case Study</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="project-in-progress" aria-hidden="true"><svg class="project-in-progress-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="projects.inProgress">In Progress</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 8: Fintech Mobile App -->
+    <div class="project-card project-stack-card">
+      <div class="project-card-media">
+        <img src="assets/projects/fintech-mobile-app.jpg" alt="Fintech Mobile App" loading="lazy" decoding="async" width="978" height="900">
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-tags"><span class="tag-pill" data-i18n="tags.mobileApp">Mobile App</span><span class="tag-pill" data-i18n="tags.uiDesign">UI Design</span></div>
+        <h3 class="project-card-title" data-i18n="projects.title8">Fintech Mobile App</h3>
+        <p class="project-card-sub" data-i18n="projects.sub8">Secure banking app with biometric login and instant transfers.</p>
+        <button type="button" class="project-card-cta" aria-label="View Fintech Mobile App case study (coming soon)">
+          <span data-i18n="projects.viewCta">View Case Study</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="project-in-progress" aria-hidden="true"><svg class="project-in-progress-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="projects.inProgress">In Progress</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 9: NFT Landing Page -->
+    <div class="project-card project-stack-card">
+      <div class="project-card-media">
+        <img src="assets/projects/nft-landing-page.jpg" alt="NFT Landing Page" loading="lazy" decoding="async" width="900" height="900">
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-tags"><span class="tag-pill" data-i18n="tags.landingPage">Landing Page</span><span class="tag-pill" data-i18n="tags.uiDesign">UI Design</span></div>
+        <h3 class="project-card-title" data-i18n="projects.title9">NFT Landing Page</h3>
+        <p class="project-card-sub" data-i18n="projects.sub9">Marketplace landing page for discovering and trading digital art.</p>
+        <button type="button" class="project-card-cta" aria-label="View NFT Landing Page case study (coming soon)">
+          <span data-i18n="projects.viewCta">View Case Study</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="project-in-progress" aria-hidden="true"><svg class="project-in-progress-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="projects.inProgress">In Progress</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 10: Cookpal -->
+    <div class="project-card project-stack-card">
+      <div class="project-card-media">
+        <img src="assets/projects/cookpal.jpg" alt="Cookpal" loading="lazy" decoding="async" width="900" height="900">
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-tags"><span class="tag-pill" data-i18n="tags.landingPage">Landing Page</span><span class="tag-pill" data-i18n="tags.uiDesign">UI Design</span></div>
+        <h3 class="project-card-title" data-i18n="projects.title10">Cookpal</h3>
+        <p class="project-card-sub" data-i18n="projects.sub10">Recipe discovery landing page for home cooks and food lovers.</p>
+        <button type="button" class="project-card-cta" aria-label="View Cookpal case study (coming soon)">
+          <span data-i18n="projects.viewCta">View Case Study</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="project-in-progress" aria-hidden="true"><svg class="project-in-progress-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="projects.inProgress">In Progress</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ Project case-study modal (shared overlay) ═══════════════════ -->
+<div class="project-modal-backdrop" id="projectModalBackdrop"></div>
+<div class="project-modal" id="projectModal" aria-hidden="true">
+  <div class="project-modal-card-outer" id="projectModalCardOuter">
+    <div class="project-modal-card" id="projectModalCard">
+      <div class="project-modal-media-wrap">
+        <div class="case-study">
+          <div class="case-study-shots">
+            <img src="assets/work/hr-shot-1.webp" alt="HR System — job applications dashboard" loading="lazy" decoding="async">
+            <img src="assets/work/hr-shot-2.webp" alt="HR System — insurance claim form" loading="lazy" decoding="async">
+            <img src="assets/work/hr-shot-3.webp" alt="HR System — requests and candidates list" loading="lazy" decoding="async">
+            <img src="assets/work/hr-shot-4.webp" alt="HR System — employee details" loading="lazy" decoding="async">
+            <img src="assets/work/hr-shot-5.webp" alt="HR System — apply for insurance claim" loading="lazy" decoding="async">
+            <img src="assets/work/hr-shot-6.webp" alt="HR System — support ticket details" loading="lazy" decoding="async">
+            <img src="assets/work/hr-shot-7.webp" alt="HR System — endorsement details" loading="lazy" decoding="async">
+            <img src="assets/work/hr-shot-8.webp" alt="HR System — clearances table" loading="lazy" decoding="async">
+          </div>
+          <div class="case-study-text">
+            <h2 class="case-study-title" data-i18n="caseStudy.hr.title">HR System</h2>
+
+            <h3><span class="case-study-emoji">🎯</span><span data-i18n="caseStudy.hr.objectiveTitle">Objective</span></h3>
+            <p data-i18n="caseStudy.hr.objectiveText">To design an intuitive and scalable HR platform that simplifies recruitment, enhances team management, and centralizes HR operations for growing organizations.</p>
+
+            <h3><span class="case-study-emoji">🧩</span><span data-i18n="caseStudy.hr.problemTitle">The Problem</span></h3>
+            <p data-i18n="caseStudy.hr.problemIntro">HR teams in mid-sized companies often struggle with fragmented systems — using separate tools for recruitment, employee management, and client collaboration. This led to:</p>
+            <ul data-i18n-html="caseStudy.hr.problemList">
+              <li>Delays in hiring due to miscommunication.</li>
+              <li>Poor candidate experience.</li>
+              <li>Lack of visibility across stakeholders (recruiters, clients, HR, admin).</li>
+            </ul>
+
+            <h3><span class="case-study-emoji">💡</span><span data-i18n="caseStudy.hr.solutionTitle">The Solution</span></h3>
+            <p data-i18n="caseStudy.hr.solutionText">We designed a centralized HR dashboard with tailored modules for every role — recruiter, candidate, company client, admin, employee, and HR ops. The goal was to deliver a streamlined, collaborative, and scalable platform to manage the full employee lifecycle from hiring to retention.</p>
+
+            <h3><span class="case-study-emoji">👥</span><span data-i18n="caseStudy.hr.rolesTitle">Users &amp; Roles Covered</span></h3>
+            <ul data-i18n-html="caseStudy.hr.rolesList">
+              <li>Manage job postings, screen candidates, schedule interviews, and track hiring pipelines.</li>
+              <li>Apply for jobs, upload resumes, track application status, and receive updates in real time.</li>
+              <li>View shortlisted candidates, track hiring progress, and collaborate with recruiters.</li>
+              <li>Full access to system settings, user permissions, and role-based controls.</li>
+              <li>Manage attendance, leave requests, documents, and performance reviews.</li>
+              <li>Oversee onboarding, policy updates, payroll coordination, and document verification.</li>
+            </ul>
+
+            <h3><span class="case-study-emoji">🎨</span><span data-i18n="caseStudy.hr.myRoleTitle">My Role</span></h3>
+            <ul data-i18n-html="caseStudy.hr.myRoleList">
+              <li>Conducted user research and defined personas for each user role.</li>
+              <li>Designed wireframes, user flows, and high-fidelity mockups.</li>
+              <li>Created scalable design systems for consistent UI across modules.</li>
+              <li>Collaborated with developers to ensure smooth handoff and responsiveness.</li>
+            </ul>
+
+            <h3><span class="case-study-emoji">✨</span><span data-i18n="caseStudy.hr.featuresTitle">Key Features Designed</span></h3>
+            <ul data-i18n-html="caseStudy.hr.featuresList">
+              <li>Smart filters &amp; dashboards for recruiters.</li>
+              <li>Real-time application tracking for candidates.</li>
+              <li>Role-based access control and modular navigation.</li>
+              <li>Document upload, task lists, and notification systems.</li>
+            </ul>
+
+            <h3><span class="case-study-emoji">🚀</span><span data-i18n="caseStudy.hr.resultsTitle">Results</span></h3>
+            <ul data-i18n-html="caseStudy.hr.resultsList">
+              <li>60% faster onboarding process.</li>
+              <li>35% improvement in time-to-hire.</li>
+              <li>2x increase in recruiter–client collaboration efficiency.</li>
+              <li>Significantly improved user satisfaction across stakeholders.</li>
+            </ul>
+
+            <h3><span class="case-study-emoji">🔧</span><span data-i18n="caseStudy.hr.toolsTitle">Tools Used</span></h3>
+            <p data-i18n="caseStudy.hr.toolsText">Figma, Trello</p>
+
+            <img class="case-study-inline-shot" src="assets/work/hr-shot-personal-info.webp" alt="HR System — personal information form" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="project-modal-scrollbar" id="projectModalScrollbar">
+      <div class="project-modal-scrollbar-thumb" id="projectModalScrollbarThumb"></div>
+    </div>
+    <button type="button" class="project-modal-collapse-hit" aria-label="Close case study" data-i18n-attr="aria-label:modal.closeAria">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════ SECTION: DESIGNING WITH AI ═══════════════════ -->
+<section class="ai-section" id="designing-with-ai">
+  <div class="ai-card reveal">
+    <h2 class="ai-title" data-i18n="ai.title">Designing With AI</h2>
+    <p class="ai-text" data-i18n="ai.p1">AI has become part of my everyday design process. I use ChatGPT and Claude to think through problems, refine copy, and pressure-test ideas before they ever hit the canvas, while Figma's AI features help me move faster through repetitive design work.</p>
+    <p class="ai-text" data-i18n="ai.p2">Tools like Lovable let me turn prototypes into working products without waiting on a full build cycle. AI doesn't replace the craft — it clears the busywork so I can spend more time on the details that actually shape how a product feels.</p>
+    <div class="ai-tools-grid">
+      <div class="ai-tool-card"><span class="ai-tool-icon"><img src="assets/tools/chatgpt.webp" alt="ChatGPT logo" loading="lazy" decoding="async" width="168" height="168"></span><span class="ai-tool-name">ChatGPT</span></div>
+      <div class="ai-tool-card"><span class="ai-tool-icon"><img src="assets/tools/figma.webp" alt="Figma logo" loading="lazy" decoding="async" width="168" height="168"></span><span class="ai-tool-name">Figma AI</span></div>
+      <div class="ai-tool-card"><span class="ai-tool-icon"><img src="assets/tools/claude.webp" alt="Claude logo" loading="lazy" decoding="async" width="168" height="168"></span><span class="ai-tool-name">Claude</span></div>
+      <div class="ai-tool-card"><span class="ai-tool-icon"><img src="assets/tools/lovable.webp" alt="Lovable logo" loading="lazy" decoding="async" width="168" height="168"></span><span class="ai-tool-name">Lovable</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: SKILLS & TOOLS ═══════════════════ -->
+<section class="skills-tools-section" id="skills-tools">
+  <div class="skills-tools-card reveal">
+    <h2 class="skills-tools-title" data-i18n-html="skills.title">Skills &amp; Tools</h2>
+    <p class="skills-tools-text" data-i18n="skills.p1">I Combine Creative Thinking With Practical Tools To Design User-Focused, High-Impact Digital Experiences Across Platforms. My Work Blends Strong UI/UX Skills With The Right Tools To Turn Ideas Into Seamless Digital Experiences.</p>
+    <p class="skills-tools-text" data-i18n="skills.p2">From Wireframes To Polished Interfaces, I Use Design Thinking And The Right Tools To Bring User-First Ideas To Life. With The Right Skills And Tools, I Build Designs That Work, Look Great, And Make Users Feel At Home.</p>
+    <div class="skills-marquee-row dir-left">
+      <div class="skills-marquee-track">
+        <div class="skills-marquee-half">
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Figma</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Adobe XD</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Sketch</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Photoshop</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Illustrator</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.designSystems">Design Systems</span></span>
+        </div>
+        <div class="skills-marquee-half" aria-hidden="true">
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Figma</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Adobe XD</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Sketch</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Photoshop</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Illustrator</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.designSystems">Design Systems</span></span>
+        </div>
+        <div class="skills-marquee-half" aria-hidden="true">
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Figma</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Adobe XD</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Sketch</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Photoshop</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Illustrator</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.designSystems">Design Systems</span></span>
+        </div>
+        <div class="skills-marquee-half" aria-hidden="true">
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Figma</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Adobe XD</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Sketch</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Photoshop</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Illustrator</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.designSystems">Design Systems</span></span>
+        </div>
+        <div class="skills-marquee-half" aria-hidden="true">
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Figma</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Adobe XD</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Sketch</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Photoshop</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Illustrator</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.designSystems">Design Systems</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="skills-marquee-row dir-right">
+      <div class="skills-marquee-track">
+        <div class="skills-marquee-half">
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Framer</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.interactionDesign">Interaction Design</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.userTesting">User Testing</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.accessibility">Accessibility</span></span>
+        </div>
+        <div class="skills-marquee-half" aria-hidden="true">
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Framer</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.interactionDesign">Interaction Design</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.userTesting">User Testing</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.accessibility">Accessibility</span></span>
+        </div>
+        <div class="skills-marquee-half" aria-hidden="true">
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Framer</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.interactionDesign">Interaction Design</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.userTesting">User Testing</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.accessibility">Accessibility</span></span>
+        </div>
+        <div class="skills-marquee-half" aria-hidden="true">
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Framer</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.interactionDesign">Interaction Design</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.userTesting">User Testing</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.accessibility">Accessibility</span></span>
+        </div>
+        <div class="skills-marquee-half" aria-hidden="true">
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span>Framer</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.interactionDesign">Interaction Design</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.userTesting">User Testing</span></span>
+          <span class="skill-pill"><svg class="service-star"><use href="#star"/></svg><span data-i18n="skillPill.accessibility">Accessibility</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: RESEARCH LIST (process) ═══════════════════ -->
+<section class="research-list-section" id="research-list">
+  <div class="research-list reveal">
+    <div class="research-item" tabindex="0" role="button" aria-expanded="false">
+      <h3 class="research-item-title" data-i18n="research.title1">User Research</h3>
+      <p class="research-item-desc" data-i18n="research.desc1">Conducting User Interviews, Surveys, And Usability Testing To Gather Insights.</p>
+    </div>
+    <div class="research-item" tabindex="0" role="button" aria-expanded="false">
+      <h3 class="research-item-title" data-i18n="research.title2">Wireframing</h3>
+      <p class="research-item-desc" data-i18n="research.desc2">Creating Low-Fidelity Sketches And Wireframes To Outline The Structure Of The Design.</p>
+    </div>
+    <div class="research-item" tabindex="0" role="button" aria-expanded="false">
+      <h3 class="research-item-title" data-i18n="research.title3">Prototyping</h3>
+      <p class="research-item-desc" data-i18n="research.desc3">Building Interactive Prototypes To Visualize User Flows And Test Functionality.</p>
+    </div>
+    <div class="research-item" tabindex="0" role="button" aria-expanded="false">
+      <h3 class="research-item-title" data-i18n="research.title4">Design Mockups</h3>
+      <p class="research-item-desc" data-i18n="research.desc4">Crafting Visually Detailed Mockups That Represent The Final Design, Including Colors, Typography And Imagery.</p>
+    </div>
+    <div class="research-item" tabindex="0" role="button" aria-expanded="false">
+      <h3 class="research-item-title" data-i18n="research.title5">User Testing</h3>
+      <p class="research-item-desc" data-i18n="research.desc5">Conducting User Testing To Gather Real Feedback And Uncover Usability Issues.</p>
+    </div>
+  </div>
+  <div class="research-float-wrap" id="researchFloatWrap" aria-hidden="true">
+    <img class="research-float-img" src="assets/research/user-research.webp" alt="" loading="lazy" decoding="async" width="600" height="464">
+    <img class="research-float-img" src="assets/research/wireframing.webp" alt="" loading="lazy" decoding="async" width="600" height="478">
+    <img class="research-float-img" src="assets/research/prototyping.webp" alt="" loading="lazy" decoding="async" width="600" height="464">
+    <img class="research-float-img" src="assets/research/design-mockups.webp" alt="" loading="lazy" decoding="async" width="600" height="478">
+    <img class="research-float-img" src="assets/research/user-testing.webp" alt="" loading="lazy" decoding="async" width="600" height="463">
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: REVIEWS ═══════════════════ -->
+<section class="reviews-section" id="reviews">
+  <div class="reviews-card reveal">
+    <div class="reviews-grid">
+      <div class="reviews-intro">
+        <h2 class="reviews-title" data-i18n="reviews.title">Reviews</h2>
+        <p class="reviews-text" data-i18n="reviews.intro">Worked with me or used something I built? I'd love to hear about it — share a quick review below.</p>
+
+        <form class="review-form" id="reviewForm" novalidate>
+          <div class="review-form-row">
+            <div class="contact-field">
+              <label for="reviewName" data-i18n-html="reviews.nameLabel">Name <span class="contact-req">*</span></label>
+              <input type="text" id="reviewName" name="name" placeholder="Enter your name..." data-i18n-attr="placeholder:reviews.namePlaceholder" maxlength="60" required/>
+            </div>
+            <div class="contact-field">
+              <label id="reviewGenderLabel" data-i18n="reviews.genderLabel">Gender</label>
+              <div class="review-dropdown" id="reviewGenderDropdown">
+                <button type="button" class="review-dropdown-trigger" id="reviewGenderTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="reviewGenderLabel reviewGenderTrigger">
+                  <span class="review-dropdown-value is-placeholder" id="reviewGenderValue" data-i18n="reviews.genderSelect">Select</span>
+                  <svg class="review-select-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <ul class="review-dropdown-list" id="reviewGenderList" role="listbox" tabindex="-1" aria-labelledby="reviewGenderLabel" hidden>
+                  <li class="review-dropdown-option" role="option" data-value="" aria-selected="false" data-i18n="reviews.genderOption1">Prefer not to say</li>
+                  <li class="review-dropdown-option" role="option" data-value="female" aria-selected="false" data-i18n="reviews.genderOption2">Female</li>
+                  <li class="review-dropdown-option" role="option" data-value="male" aria-selected="false" data-i18n="reviews.genderOption3">Male</li>
+                </ul>
+                <input type="hidden" id="reviewGender" name="gender" value=""/>
+              </div>
+            </div>
+          </div>
+          <div class="contact-field">
+            <label data-i18n-html="reviews.ratingLabel">Rating <span class="contact-req">*</span></label>
+            <div class="review-star-input" id="reviewStarInput" role="radiogroup" aria-label="Star rating" data-i18n-attr="aria-label:reviews.starGroupAria">
+              <button type="button" class="review-star" data-value="1" aria-label="1 star" data-i18n-attr="aria-label:reviews.starAria1"><svg viewBox="0 0 36 36"><use href="#rating-star"/></svg></button>
+              <button type="button" class="review-star" data-value="2" aria-label="2 stars" data-i18n-attr="aria-label:reviews.starAria2"><svg viewBox="0 0 36 36"><use href="#rating-star"/></svg></button>
+              <button type="button" class="review-star" data-value="3" aria-label="3 stars" data-i18n-attr="aria-label:reviews.starAria3"><svg viewBox="0 0 36 36"><use href="#rating-star"/></svg></button>
+              <button type="button" class="review-star" data-value="4" aria-label="4 stars" data-i18n-attr="aria-label:reviews.starAria4"><svg viewBox="0 0 36 36"><use href="#rating-star"/></svg></button>
+              <button type="button" class="review-star" data-value="5" aria-label="5 stars" data-i18n-attr="aria-label:reviews.starAria5"><svg viewBox="0 0 36 36"><use href="#rating-star"/></svg></button>
+            </div>
+          </div>
+          <div class="contact-field">
+            <label for="reviewText" data-i18n-html="reviews.reviewLabel">Your review <span class="contact-req">*</span></label>
+            <textarea id="reviewText" name="review_text" placeholder="Share your experience..." data-i18n-attr="placeholder:reviews.reviewPlaceholder" maxlength="600" required></textarea>
+          </div>
+          <button type="submit" class="contact-submit review-submit"><span data-i18n="reviews.submitBtn">Submit Review</span></button>
+          <p class="review-form-status" id="reviewFormStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="reviews-scroll" id="reviewsScroll">
+        <div class="reviews-avatar-strip"><img class="reviews-avatar-strip-img" src="assets/avatars/avatar-strip.png" alt="" width="1791" height="255" loading="lazy" decoding="async"/></div>
+        <div class="reviews-list-wrap" id="reviewsListWrap">
+          <div class="reviews-list" id="reviewsList">
+            <p class="reviews-empty" data-i18n="reviews.loading">Loading reviews&hellip;</p>
+          </div>
+          <div class="reviews-scrollbar" id="reviewsScrollbar">
+            <div class="reviews-scrollbar-thumb" id="reviewsScrollbarThumb"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: CONTACT ═══════════════════ -->
+<section class="contact-section" id="contact">
+  <div class="contact-card reveal">
+    <div class="contact-info">
+      <h2 class="contact-title" data-i18n-html="contact.title">Need To<br>Know More?</h2>
+      <p class="contact-text" data-i18n-html="contact.text"><span class="contact-text-bold">Feel</span> Free To Reach Out To Me Any Time. I Prefer To Talk Over Email, Especially Since We May Be A Few Time Zones Away.</p>
+      <div class="contact-methods">
+        <div class="contact-method">
+          <span class="contact-icon" aria-hidden="true"><img src="assets/contact-email.png" alt="" loading="lazy" decoding="async"></span>
+          <div class="contact-method-text">
+            <span class="contact-label" data-i18n="contact.emailLabel">Email</span>
+            <span class="contact-value-row">
+              <a class="contact-value" href="mailto:abdulbasitshamim03@gmail.com">abdulbasitshamim03@gmail.com</a>
+              <button type="button" class="contact-copy-btn" data-copy="abdulbasitshamim03@gmail.com" aria-label="Copy email address" data-i18n-attr="aria-label:contact.copyEmailAria;data-copied-label:contact.copiedTooltip">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 12.5V4.5A1.5 1.5 0 016 3h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+            </span>
+          </div>
+        </div>
+        <div class="contact-method">
+          <span class="contact-icon" aria-hidden="true"><img src="assets/contact-phone.png" alt="" loading="lazy" decoding="async"></span>
+          <div class="contact-method-text">
+            <span class="contact-label" data-i18n="contact.phoneLabel">Phone</span>
+            <span class="contact-value-row">
+              <a class="contact-value" href="tel:+923346904900">+92 334 6904900</a>
+              <button type="button" class="contact-copy-btn" data-copy="+92 334 6904900" aria-label="Copy phone number" data-i18n-attr="aria-label:contact.copyPhoneAria;data-copied-label:contact.copiedTooltip">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 12.5V4.5A1.5 1.5 0 016 3h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="contact-vdivider" aria-hidden="true"></span>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="contact-field">
+        <label for="cf-name" data-i18n-html="contact.nameLabel">Full Name <span class="contact-req">*</span></label>
+        <input type="text" id="cf-name" name="name" placeholder="Enter Full Name..." data-i18n-attr="placeholder:contact.namePlaceholder" required>
+      </div>
+      <div class="contact-field">
+        <label for="cf-email" data-i18n-html="contact.emailFieldLabel">Email Address <span class="contact-req">*</span></label>
+        <input type="email" id="cf-email" name="email" placeholder="Enter Email Address..." data-i18n-attr="placeholder:contact.emailPlaceholder" required>
+      </div>
+      <div class="contact-field">
+        <label for="cf-phone" data-i18n-html="contact.phoneFieldLabel">Phone Number <span class="contact-req">*</span></label>
+        <input type="tel" id="cf-phone" name="phone" placeholder="Enter Phone Number..." data-i18n-attr="placeholder:contact.phonePlaceholder" required>
+      </div>
+      <div class="contact-field">
+        <label for="cf-message" data-i18n="contact.messageLabel">Message</label>
+        <textarea id="cf-message" name="message" placeholder="Your Message Here..." data-i18n-attr="placeholder:contact.messagePlaceholder"></textarea>
+      </div>
+      <button type="submit" class="contact-submit"><span data-i18n="contact.sendBtn">Send Message</span>
+        <img class="contact-submit-arrow" src="assets/contact-arrow.png" alt="">
+      </button>
+      <p class="contact-form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="contact-footer">
+    <span class="contact-footer-line" aria-hidden="true"></span>
+    <p class="contact-footer-text"><span class="contact-footer-name">Abdulbasit Shamim</span><span class="contact-footer-dot" aria-hidden="true"></span><span data-i18n="contact.footerRole">Sr. Product Designer &copy; 2026 All Right Reserved</span></p>
+  </div>
+</section>
+
 <!-- ═══════════════════ SECTION: TOP NAV (bottom dock) ═══════════════════ -->
-<nav class="dock" id="dock" aria-label="Primary">
-  <a href="#home" class="dock-logo" aria-label="Home">
-    <svg class="logo-mark logo-mark-dark" width="65" height="24" viewBox="0 0 65 24" fill="none"><path d="M35.9223 21.288C34.9463 21.288 34.1303 21.12 33.4743 20.784C32.8183 20.432 32.3303 19.976 32.0103 19.416C31.6903 18.84 31.5303 18.216 31.5303 17.544C31.5303 16.728 31.7383 16.04 32.1543 15.48C32.5863 14.904 33.1863 14.472 33.9543 14.184C34.7383 13.88 35.6583 13.728 36.7143 13.728H39.9063C39.9063 12.976 39.7863 12.352 39.5463 11.856C39.3223 11.344 38.9863 10.96 38.5383 10.704C38.1063 10.448 37.5623 10.32 36.9063 10.32C36.1383 10.32 35.4743 10.512 34.9143 10.896C34.3543 11.28 34.0103 11.848 33.8823 12.6H31.8183C31.9143 11.736 32.2023 11.016 32.6823 10.44C33.1783 9.848 33.8023 9.4 34.5543 9.096C35.3063 8.776 36.0903 8.616 36.9063 8.616C38.0263 8.616 38.9543 8.824 39.6903 9.24C40.4423 9.64 41.0023 10.208 41.3703 10.944C41.7383 11.664 41.9223 12.52 41.9223 13.512V21H40.1223L40.0023 18.864C39.8423 19.2 39.6343 19.52 39.3783 19.824C39.1383 20.112 38.8503 20.368 38.5143 20.592C38.1783 20.8 37.7943 20.968 37.3623 21.096C36.9463 21.224 36.4663 21.288 35.9223 21.288ZM36.2343 19.584C36.7943 19.584 37.2983 19.472 37.7463 19.248C38.2103 19.008 38.6023 18.688 38.9223 18.288C39.2423 17.872 39.4823 17.416 39.6423 16.92C39.8183 16.424 39.9063 15.904 39.9063 15.36V15.288H36.8823C36.0983 15.288 35.4663 15.384 34.9863 15.576C34.5063 15.752 34.1623 16.008 33.9543 16.344C33.7463 16.664 33.6423 17.032 33.6423 17.448C33.6423 17.88 33.7383 18.256 33.9303 18.576C34.1383 18.896 34.4343 19.144 34.8183 19.32C35.2183 19.496 35.6903 19.584 36.2343 19.584Z" fill="#F1E5CF" fill-opacity="0.2"/><path d="M46.721 21.12C46.321 21.12 45.985 20.992 45.713 20.736C45.457 20.464 45.329 20.136 45.329 19.752C45.329 19.368 45.457 19.048 45.713 18.792C45.985 18.52 46.321 18.384 46.721 18.384C47.121 18.384 47.449 18.52 47.705 18.792C47.961 19.048 48.089 19.368 48.089 19.752C48.089 20.136 47.961 20.464 47.705 20.736C47.449 20.992 47.121 21.12 46.721 21.12Z" fill="#F1E5CF" fill-opacity="0.2"/><path d="M58.0548 21.288C57.3668 21.288 56.7428 21.192 56.1828 21C55.6388 20.792 55.1588 20.52 54.7428 20.184C54.3268 19.848 53.9828 19.456 53.7108 19.008L53.5428 21H51.7188V3.72H53.7348V10.896C54.1188 10.272 54.6708 9.736 55.3908 9.288C56.1108 8.84 56.9988 8.616 58.0548 8.616C59.2228 8.616 60.2468 8.896 61.1268 9.456C62.0068 10 62.6868 10.752 63.1668 11.712C63.6628 12.656 63.9108 13.736 63.9108 14.952C63.9108 16.168 63.6628 17.256 63.1668 18.216C62.6868 19.176 62.0068 19.928 61.1268 20.472C60.2468 21.016 59.2228 21.288 58.0548 21.288ZM57.8148 19.536C58.5988 19.536 59.2948 19.344 59.9028 18.96C60.5108 18.576 60.9828 18.048 61.3188 17.376C61.6708 16.688 61.8468 15.88 61.8468 14.952C61.8468 14.04 61.6708 13.24 61.3188 12.552C60.9828 11.864 60.5108 11.328 59.9028 10.944C59.2948 10.56 58.5988 10.368 57.8148 10.368C57.0148 10.368 56.3108 10.56 55.7028 10.944C55.0948 11.328 54.6228 11.864 54.2868 12.552C53.9508 13.24 53.7828 14.04 53.7828 14.952C53.7828 15.88 53.9508 16.688 54.2868 17.376C54.6228 18.048 55.0948 18.576 55.7028 18.96C56.3108 19.344 57.0148 19.536 57.8148 19.536Z" fill="#F1E5CF" fill-opacity="0.2"/><path d="M41.9223 13.512C41.9223 12.52 41.7383 11.664 41.3703 10.944C41.0483 10.3 40.579 9.78444 39.9629 9.39773L39.6903 9.24C39.0464 8.87604 38.2554 8.67078 37.3174 8.62527L36.9063 8.616C36.0903 8.616 35.3063 8.776 34.5543 9.096L34.2784 9.21707C33.6485 9.5145 33.1162 9.92218 32.6823 10.44C32.2023 11.016 31.9143 11.736 31.8183 12.6H33.8823C34.0103 11.848 34.3543 11.28 34.9143 10.896C35.4743 10.512 36.1383 10.32 36.9063 10.32C37.5623 10.32 38.1063 10.448 38.5383 10.704C38.9863 10.96 39.3223 11.344 39.5463 11.856C39.7863 12.352 39.9063 12.976 39.9063 13.728H36.7143L36.7139 12.928H39.044C38.9954 12.6399 38.9212 12.4006 38.8262 12.2044C38.8218 12.1953 38.8176 12.1862 38.8135 12.177C38.6524 11.8088 38.4276 11.5622 38.1416 11.3987L38.1309 11.3919C37.8547 11.2282 37.4617 11.1204 36.9063 11.1204C36.2779 11.1204 35.776 11.2749 35.3663 11.5559C35.0079 11.8018 34.7675 12.1674 34.6709 12.7346C34.6391 12.9214 34.5423 13.0819 34.4082 13.1995C35.114 13.0157 35.8847 12.928 36.7139 12.928L36.7143 13.728C35.6583 13.728 34.7383 13.88 33.9543 14.184C33.1863 14.472 32.5863 14.904 32.1543 15.48C31.7383 16.04 31.5303 16.728 31.5303 17.544L31.5381 17.7942C31.5732 18.3715 31.7304 18.9121 32.0103 19.416C32.3303 19.976 32.8183 20.432 33.4743 20.784C34.0482 21.0778 34.7449 21.2438 35.5635 21.2805L35.9223 21.288C36.4663 21.288 36.9463 21.224 37.3623 21.096C37.6862 21 37.9831 20.8814 38.253 20.7405L38.5143 20.592C38.8503 20.368 39.1383 20.112 39.3783 19.824C39.6343 19.52 39.8423 19.2 40.0023 18.864L40.1223 21H41.9223V13.512ZM63.9108 14.952C63.9108 13.888 63.7206 12.9283 63.3409 12.0725L63.1668 11.712C62.6868 10.752 62.0068 10 61.1268 9.456C60.3569 8.96605 59.4767 8.69047 58.4864 8.62918L58.0548 8.616C56.9988 8.616 56.1108 8.84 55.3908 9.288L55.129 9.46023C54.5356 9.8715 54.0708 10.35 53.7348 10.896V3.72H51.7188V21H53.5428L53.7108 19.008C53.9828 19.456 54.3268 19.848 54.7428 20.184C55.1588 20.52 55.6388 20.792 56.1828 21C56.6728 21.168 57.2118 21.2625 57.7999 21.2835L58.0548 21.288C59.0768 21.288 59.9886 21.0798 60.7901 20.6634L61.1268 20.472C62.0068 19.928 62.6868 19.176 63.1668 18.216C63.6009 17.3759 63.8452 16.4378 63.8995 15.4016L63.9108 14.952ZM48.089 19.752C48.089 19.416 47.991 19.1289 47.795 18.8909L47.705 18.792C47.4809 18.5539 47.2017 18.4196 46.8672 18.3899L46.721 18.384C46.321 18.384 45.985 18.52 45.713 18.792L45.6231 18.8909C45.427 19.1289 45.329 19.416 45.329 19.752L45.335 19.8938C45.3631 20.2173 45.4893 20.4982 45.713 20.736C45.9511 20.96 46.2382 21.0856 46.5743 21.1136L46.721 21.12C47.0709 21.12 47.3658 21.0223 47.6055 20.8264L47.705 20.736C47.9288 20.4982 48.055 20.2173 48.0831 19.8938L48.089 19.752ZM33.6423 17.448C33.6424 17.0842 33.7217 16.7565 33.8809 16.4661L33.9543 16.344C34.1363 16.05 34.4224 15.8173 34.8125 15.6458L34.9863 15.576C35.4064 15.408 35.9429 15.3132 36.5957 15.2923L36.8823 15.288H39.9063V15.36C39.9063 15.904 39.8183 16.424 39.6423 16.92L39.5782 17.1038C39.4207 17.5291 39.2024 17.924 38.9223 18.288L38.7989 18.4339C38.5031 18.7664 38.1524 19.038 37.7463 19.248C37.2983 19.472 36.7943 19.584 36.2343 19.584L36.2344 18.7845C36.6825 18.7844 37.0597 18.6949 37.3829 18.5345C37.7429 18.3475 38.0422 18.1034 38.2881 17.7991C38.5523 17.4556 38.7494 17.0818 38.8809 16.6741C38.8832 16.6668 38.8862 16.6598 38.8887 16.6526C38.9538 16.4693 39.0021 16.2809 39.0381 16.0882H36.8819C36.1526 16.0882 35.6329 16.1788 35.2832 16.3186C35.2761 16.3215 35.269 16.3248 35.2618 16.3274C34.9003 16.46 34.7241 16.6209 34.6348 16.7649C34.6318 16.7698 34.6282 16.7747 34.625 16.7796C34.509 16.9581 34.4425 17.172 34.4424 17.4475C34.4424 17.7494 34.507 17.9745 34.6084 18.1497C34.7241 18.3234 34.8926 18.472 35.1456 18.5891C35.4217 18.7097 35.7776 18.7845 36.2344 18.7845L36.2343 19.584L36.0332 19.5804C35.639 19.5638 35.2851 19.4975 34.9717 19.3821L34.8183 19.32C34.4824 19.166 34.214 18.9568 34.0127 18.6927L33.9303 18.576C33.7624 18.2961 33.6676 17.9733 33.6465 17.6077L33.6423 17.448ZM61.0469 14.9524C61.0469 14.1444 60.8912 13.4729 60.6065 12.9163C60.6043 12.9119 60.6018 12.907 60.5997 12.9026C60.3244 12.3393 59.9498 11.9198 59.4756 11.6204C59.007 11.3244 58.4614 11.1682 57.8145 11.1682C57.1483 11.1683 56.5959 11.3261 56.1299 11.6204C55.6558 11.9198 55.2811 12.3393 55.0059 12.9026C54.7326 13.4623 54.5831 14.1391 54.5831 14.9524C54.5831 15.7839 54.7335 16.4669 55.0059 17.0247C55.2794 17.569 55.6529 17.9822 56.1299 18.2835C56.5959 18.5778 57.1483 18.7356 57.8145 18.7356L57.8148 19.536L57.5196 19.5266C56.9376 19.4907 56.4096 19.347 55.9356 19.095L55.7028 18.96C55.0948 18.576 54.6228 18.048 54.2868 17.376C53.9928 16.774 53.8278 16.08 53.7911 15.2942L53.7828 14.952C53.7828 14.1541 53.9118 13.4421 54.169 12.8157L54.2868 12.552C54.5809 11.9499 54.9792 11.4643 55.4815 11.095L55.7028 10.944C56.3108 10.56 57.0148 10.368 57.8148 10.368L58.1045 10.3772C58.7711 10.4192 59.3709 10.6082 59.9028 10.944C60.5108 11.328 60.9828 11.864 61.3188 12.552C61.6708 13.24 61.8468 14.04 61.8468 14.952L61.8389 15.2942C61.8004 16.08 61.6268 16.774 61.3188 17.376L61.1866 17.6214C60.8628 18.1779 60.4348 18.624 59.9028 18.96L59.6709 19.095C59.1196 19.3891 58.5009 19.536 57.8148 19.536L57.8145 18.7356C58.4614 18.7356 59.007 18.5795 59.4756 18.2835C59.9546 17.981 60.3298 17.5654 60.6036 17.0179L60.6065 17.012C60.8903 16.4574 61.0469 15.7787 61.0469 14.9524ZM48.8887 19.7522C48.8887 20.3336 48.6871 20.8596 48.2872 21.2845C48.2817 21.2902 48.2762 21.2964 48.2706 21.302C47.8481 21.7243 47.3084 21.9202 46.7207 21.9202C46.133 21.9201 45.5965 21.7246 45.1651 21.3186C45.1534 21.3077 45.1419 21.2961 45.1309 21.2845C44.731 20.8596 44.5294 20.3336 44.5293 19.7522C44.5293 19.1703 44.7317 18.6417 45.1475 18.2259C45.576 17.7976 46.1183 17.5843 46.7207 17.5843C47.3155 17.5843 47.8532 17.7934 48.2696 18.2259C48.2713 18.2276 48.2738 18.23 48.2754 18.2317C48.2792 18.2357 48.2834 18.2394 48.2872 18.2434C48.692 18.6567 48.8887 19.178 48.8887 19.7522ZM42.7227 21.0003C42.7226 21.442 42.3637 21.8001 41.9219 21.8001H40.1221C39.6979 21.8 39.3472 21.4687 39.3233 21.0452L39.3194 20.9895C39.2033 21.0825 39.0842 21.174 38.9581 21.2581C38.9508 21.2629 38.943 21.2671 38.9356 21.2718C38.5334 21.5207 38.0847 21.7145 37.5967 21.8596L37.5977 21.8606C37.0892 22.0171 36.5267 22.0882 35.9219 22.0882C34.8587 22.0881 33.9087 21.9058 33.1094 21.4964C33.1049 21.494 33.1002 21.491 33.0957 21.4886C32.3285 21.0768 31.7208 20.5221 31.3155 19.8128L31.3106 19.805C30.9232 19.1077 30.7306 18.3493 30.7305 17.5442C30.7305 16.5867 30.9768 15.7235 31.5118 15.0032L31.5147 15.0003C32.0489 14.288 32.7783 13.7718 33.6651 13.4378C33.7004 13.4241 33.7368 13.4128 33.7725 13.3997H31.8184C31.5909 13.3997 31.3745 13.3026 31.2227 13.1331C31.071 12.9636 30.9985 12.738 31.0235 12.512C31.134 11.5177 31.4719 10.6428 32.0674 9.92801L32.0694 9.92605C32.6508 9.23212 33.3799 8.71017 34.2413 8.35965L34.5616 8.23269C35.3148 7.95523 36.0978 7.81571 36.9063 7.8157C38.1126 7.8157 39.1802 8.03829 40.0655 8.53348C40.0715 8.53667 40.078 8.54003 40.084 8.54324C40.9669 9.01698 41.6408 9.69877 42.0831 10.5804L42.2354 10.9065C42.5671 11.6834 42.7227 12.5578 42.7227 13.512V21.0003ZM54.5352 8.90359C54.6742 8.80192 54.8175 8.70222 54.9678 8.60867C55.8424 8.06448 56.8859 7.81571 58.0547 7.8157C59.3522 7.8157 60.5257 8.12839 61.5469 8.77566C62.5534 9.39797 63.3306 10.2595 63.8741 11.3401C64.4383 12.414 64.711 13.6252 64.711 14.9524C64.7109 16.2798 64.4395 17.4963 63.878 18.5833L63.876 18.5823C63.3325 19.6655 62.5561 20.5293 61.5479 21.1526C60.5258 21.7845 59.3517 22.0882 58.0547 22.0882C57.2925 22.0882 56.5787 21.982 55.9229 21.7571C55.9143 21.7542 55.906 21.7506 55.8975 21.7473C55.3292 21.53 54.8127 21.2465 54.3536 20.8948L54.3399 21.0677C54.3048 21.4817 53.9585 21.8 53.543 21.8001H51.7188C51.2771 21.8001 50.9191 21.442 50.919 21.0003V3.72C50.919 3.27818 51.277 2.92021 51.7188 2.92019H53.7344C54.1762 2.92019 54.5352 3.27817 54.5352 3.72V8.90359Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M0.103965 21.9549C-0.27964 22.9385 0.445751 24 1.50143 24H2.81387C3.42982 24 3.98316 23.6235 4.20921 23.0505L10.8608 6.19025C11.3667 4.90797 13.189 4.92965 13.6642 6.2236L14.8243 9.38235C14.9299 9.6698 14.8638 9.98667 14.7632 10.2759L11.3016 20.2258C11.2613 20.3415 11.2071 20.4518 11.14 20.5543L10.4043 21.6787C9.75146 22.6763 10.4672 24 11.6594 24H23.1112C24.1669 24 24.8923 22.9385 24.5087 21.9549L16.318 0.95494C16.0934 0.379114 15.5386 0 14.9205 0H9.69215C9.07408 0 8.51928 0.379113 8.29469 0.954939L0.103965 21.9549Z" fill="#F1E5CF"/></svg>
-    <svg class="logo-mark logo-mark-light" width="65" height="24" viewBox="0 0 65 24" fill="none"><path d="M35.9223 21.288C34.9463 21.288 34.1303 21.12 33.4743 20.784C32.8183 20.432 32.3303 19.976 32.0103 19.416C31.6903 18.84 31.5303 18.216 31.5303 17.544C31.5303 16.728 31.7383 16.04 32.1543 15.48C32.5863 14.904 33.1863 14.472 33.9543 14.184C34.7383 13.88 35.6583 13.728 36.7143 13.728H39.9063C39.9063 12.976 39.7863 12.352 39.5463 11.856C39.3223 11.344 38.9863 10.96 38.5383 10.704C38.1063 10.448 37.5623 10.32 36.9063 10.32C36.1383 10.32 35.4743 10.512 34.9143 10.896C34.3543 11.28 34.0103 11.848 33.8823 12.6H31.8183C31.9143 11.736 32.2023 11.016 32.6823 10.44C33.1783 9.848 33.8023 9.4 34.5543 9.096C35.3063 8.776 36.0903 8.616 36.9063 8.616C38.0263 8.616 38.9543 8.824 39.6903 9.24C40.4423 9.64 41.0023 10.208 41.3703 10.944C41.7383 11.664 41.9223 12.52 41.9223 13.512V21H40.1223L40.0023 18.864C39.8423 19.2 39.6343 19.52 39.3783 19.824C39.1383 20.112 38.8503 20.368 38.5143 20.592C38.1783 20.8 37.7943 20.968 37.3623 21.096C36.9463 21.224 36.4663 21.288 35.9223 21.288ZM36.2343 19.584C36.7943 19.584 37.2983 19.472 37.7463 19.248C38.2103 19.008 38.6023 18.688 38.9223 18.288C39.2423 17.872 39.4823 17.416 39.6423 16.92C39.8183 16.424 39.9063 15.904 39.9063 15.36V15.288H36.8823C36.0983 15.288 35.4663 15.384 34.9863 15.576C34.5063 15.752 34.1623 16.008 33.9543 16.344C33.7463 16.664 33.6423 17.032 33.6423 17.448C33.6423 17.88 33.7383 18.256 33.9303 18.576C34.1383 18.896 34.4343 19.144 34.8183 19.32C35.2183 19.496 35.6903 19.584 36.2343 19.584Z" fill="#211F1A" fill-opacity="0.2"/><path d="M46.721 21.12C46.321 21.12 45.985 20.992 45.713 20.736C45.457 20.464 45.329 20.136 45.329 19.752C45.329 19.368 45.457 19.048 45.713 18.792C45.985 18.52 46.321 18.384 46.721 18.384C47.121 18.384 47.449 18.52 47.705 18.792C47.961 19.048 48.089 19.368 48.089 19.752C48.089 20.136 47.961 20.464 47.705 20.736C47.449 20.992 47.121 21.12 46.721 21.12Z" fill="#211F1A" fill-opacity="0.2"/><path d="M58.0548 21.288C57.3668 21.288 56.7428 21.192 56.1828 21C55.6388 20.792 55.1588 20.52 54.7428 20.184C54.3268 19.848 53.9828 19.456 53.7108 19.008L53.5428 21H51.7188V3.72H53.7348V10.896C54.1188 10.272 54.6708 9.736 55.3908 9.288C56.1108 8.84 56.9988 8.616 58.0548 8.616C59.2228 8.616 60.2468 8.896 61.1268 9.456C62.0068 10 62.6868 10.752 63.1668 11.712C63.6628 12.656 63.9108 13.736 63.9108 14.952C63.9108 16.168 63.6628 17.256 63.1668 18.216C62.6868 19.176 62.0068 19.928 61.1268 20.472C60.2468 21.016 59.2228 21.288 58.0548 21.288ZM57.8148 19.536C58.5988 19.536 59.2948 19.344 59.9028 18.96C60.5108 18.576 60.9828 18.048 61.3188 17.376C61.6708 16.688 61.8468 15.88 61.8468 14.952C61.8468 14.04 61.6708 13.24 61.3188 12.552C60.9828 11.864 60.5108 11.328 59.9028 10.944C59.2948 10.56 58.5988 10.368 57.8148 10.368C57.0148 10.368 56.3108 10.56 55.7028 10.944C55.0948 11.328 54.6228 11.864 54.2868 12.552C53.9508 13.24 53.7828 14.04 53.7828 14.952C53.7828 15.88 53.9508 16.688 54.2868 17.376C54.6228 18.048 55.0948 18.576 55.7028 18.96C56.3108 19.344 57.0148 19.536 57.8148 19.536Z" fill="#211F1A" fill-opacity="0.2"/><path d="M41.9223 13.512C41.9223 12.52 41.7383 11.664 41.3703 10.944C41.0483 10.3 40.579 9.78444 39.9629 9.39773L39.6903 9.24C39.0464 8.87604 38.2554 8.67078 37.3174 8.62527L36.9063 8.616C36.0903 8.616 35.3063 8.776 34.5543 9.096L34.2784 9.21707C33.6485 9.5145 33.1162 9.92218 32.6823 10.44C32.2023 11.016 31.9143 11.736 31.8183 12.6H33.8823C34.0103 11.848 34.3543 11.28 34.9143 10.896C35.4743 10.512 36.1383 10.32 36.9063 10.32C37.5623 10.32 38.1063 10.448 38.5383 10.704C38.9863 10.96 39.3223 11.344 39.5463 11.856C39.7863 12.352 39.9063 12.976 39.9063 13.728H36.7143L36.7139 12.928H39.044C38.9954 12.6399 38.9212 12.4006 38.8262 12.2044C38.8218 12.1953 38.8176 12.1862 38.8135 12.177C38.6524 11.8088 38.4276 11.5622 38.1416 11.3987L38.1309 11.3919C37.8547 11.2282 37.4617 11.1204 36.9063 11.1204C36.2779 11.1204 35.776 11.2749 35.3663 11.5559C35.0079 11.8018 34.7675 12.1674 34.6709 12.7346C34.6391 12.9214 34.5423 13.0819 34.4082 13.1995C35.114 13.0157 35.8847 12.928 36.7139 12.928L36.7143 13.728C35.6583 13.728 34.7383 13.88 33.9543 14.184C33.1863 14.472 32.5863 14.904 32.1543 15.48C31.7383 16.04 31.5303 16.728 31.5303 17.544L31.5381 17.7942C31.5732 18.3715 31.7304 18.9121 32.0103 19.416C32.3303 19.976 32.8183 20.432 33.4743 20.784C34.0482 21.0778 34.7449 21.2438 35.5635 21.2805L35.9223 21.288C36.4663 21.288 36.9463 21.224 37.3623 21.096C37.6862 21 37.9831 20.8814 38.253 20.7405L38.5143 20.592C38.8503 20.368 39.1383 20.112 39.3783 19.824C39.6343 19.52 39.8423 19.2 40.0023 18.864L40.1223 21H41.9223V13.512ZM63.9108 14.952C63.9108 13.888 63.7206 12.9283 63.3409 12.0725L63.1668 11.712C62.6868 10.752 62.0068 10 61.1268 9.456C60.3569 8.96605 59.4767 8.69047 58.4864 8.62918L58.0548 8.616C56.9988 8.616 56.1108 8.84 55.3908 9.288L55.129 9.46023C54.5356 9.8715 54.0708 10.35 53.7348 10.896V3.72H51.7188V21H53.5428L53.7108 19.008C53.9828 19.456 54.3268 19.848 54.7428 20.184C55.1588 20.52 55.6388 20.792 56.1828 21C56.6728 21.168 57.2118 21.2625 57.7999 21.2835L58.0548 21.288C59.0768 21.288 59.9886 21.0798 60.7901 20.6634L61.1268 20.472C62.0068 19.928 62.6868 19.176 63.1668 18.216C63.6009 17.3759 63.8452 16.4378 63.8995 15.4016L63.9108 14.952ZM48.089 19.752C48.089 19.416 47.991 19.1289 47.795 18.8909L47.705 18.792C47.4809 18.5539 47.2017 18.4196 46.8672 18.3899L46.721 18.384C46.321 18.384 45.985 18.52 45.713 18.792L45.6231 18.8909C45.427 19.1289 45.329 19.416 45.329 19.752L45.335 19.8938C45.3631 20.2173 45.4893 20.4982 45.713 20.736C45.9511 20.96 46.2382 21.0856 46.5743 21.1136L46.721 21.12C47.0709 21.12 47.3658 21.0223 47.6055 20.8264L47.705 20.736C47.9288 20.4982 48.055 20.2173 48.0831 19.8938L48.089 19.752ZM33.6423 17.448C33.6424 17.0842 33.7217 16.7565 33.8809 16.4661L33.9543 16.344C34.1363 16.05 34.4224 15.8173 34.8125 15.6458L34.9863 15.576C35.4064 15.408 35.9429 15.3132 36.5957 15.2923L36.8823 15.288H39.9063V15.36C39.9063 15.904 39.8183 16.424 39.6423 16.92L39.5782 17.1038C39.4207 17.5291 39.2024 17.924 38.9223 18.288L38.7989 18.4339C38.5031 18.7664 38.1524 19.038 37.7463 19.248C37.2983 19.472 36.7943 19.584 36.2343 19.584L36.2344 18.7845C36.6825 18.7844 37.0597 18.6949 37.3829 18.5345C37.7429 18.3475 38.0422 18.1034 38.2881 17.7991C38.5523 17.4556 38.7494 17.0818 38.8809 16.6741C38.8832 16.6668 38.8862 16.6598 38.8887 16.6526C38.9538 16.4693 39.0021 16.2809 39.0381 16.0882H36.8819C36.1526 16.0882 35.6329 16.1788 35.2832 16.3186C35.2761 16.3215 35.269 16.3248 35.2618 16.3274C34.9003 16.46 34.7241 16.6209 34.6348 16.7649C34.6318 16.7698 34.6282 16.7747 34.625 16.7796C34.509 16.9581 34.4425 17.172 34.4424 17.4475C34.4424 17.7494 34.507 17.9745 34.6084 18.1497C34.7241 18.3234 34.8926 18.472 35.1456 18.5891C35.4217 18.7097 35.7776 18.7845 36.2344 18.7845L36.2343 19.584L36.0332 19.5804C35.639 19.5638 35.2851 19.4975 34.9717 19.3821L34.8183 19.32C34.4824 19.166 34.214 18.9568 34.0127 18.6927L33.9303 18.576C33.7624 18.2961 33.6676 17.9733 33.6465 17.6077L33.6423 17.448ZM61.0469 14.9524C61.0469 14.1444 60.8912 13.4729 60.6065 12.9163C60.6043 12.9119 60.6018 12.907 60.5997 12.9026C60.3244 12.3393 59.9498 11.9198 59.4756 11.6204C59.007 11.3244 58.4614 11.1682 57.8145 11.1682C57.1483 11.1683 56.5959 11.3261 56.1299 11.6204C55.6558 11.9198 55.2811 12.3393 55.0059 12.9026C54.7326 13.4623 54.5831 14.1391 54.5831 14.9524C54.5831 15.7839 54.7335 16.4669 55.0059 17.0247C55.2794 17.569 55.6529 17.9822 56.1299 18.2835C56.5959 18.5778 57.1483 18.7356 57.8145 18.7356L57.8148 19.536L57.5196 19.5266C56.9376 19.4907 56.4096 19.347 55.9356 19.095L55.7028 18.96C55.0948 18.576 54.6228 18.048 54.2868 17.376C53.9928 16.774 53.8278 16.08 53.7911 15.2942L53.7828 14.952C53.7828 14.1541 53.9118 13.4421 54.169 12.8157L54.2868 12.552C54.5809 11.9499 54.9792 11.4643 55.4815 11.095L55.7028 10.944C56.3108 10.56 57.0148 10.368 57.8148 10.368L58.1045 10.3772C58.7711 10.4192 59.3709 10.6082 59.9028 10.944C60.5108 11.328 60.9828 11.864 61.3188 12.552C61.6708 13.24 61.8468 14.04 61.8468 14.952L61.8389 15.2942C61.8004 16.08 61.6268 16.774 61.3188 17.376L61.1866 17.6214C60.8628 18.1779 60.4348 18.624 59.9028 18.96L59.6709 19.095C59.1196 19.3891 58.5009 19.536 57.8148 19.536L57.8145 18.7356C58.4614 18.7356 59.007 18.5795 59.4756 18.2835C59.9546 17.981 60.3298 17.5654 60.6036 17.0179L60.6065 17.012C60.8903 16.4574 61.0469 15.7787 61.0469 14.9524ZM48.8887 19.7522C48.8887 20.3336 48.6871 20.8596 48.2872 21.2845C48.2817 21.2902 48.2762 21.2964 48.2706 21.302C47.8481 21.7243 47.3084 21.9202 46.7207 21.9202C46.133 21.9201 45.5965 21.7246 45.1651 21.3186C45.1534 21.3077 45.1419 21.2961 45.1309 21.2845C44.731 20.8596 44.5294 20.3336 44.5293 19.7522C44.5293 19.1703 44.7317 18.6417 45.1475 18.2259C45.576 17.7976 46.1183 17.5843 46.7207 17.5843C47.3155 17.5843 47.8532 17.7934 48.2696 18.2259C48.2713 18.2276 48.2738 18.23 48.2754 18.2317C48.2792 18.2357 48.2834 18.2394 48.2872 18.2434C48.692 18.6567 48.8887 19.178 48.8887 19.7522ZM42.7227 21.0003C42.7226 21.442 42.3637 21.8001 41.9219 21.8001H40.1221C39.6979 21.8 39.3472 21.4687 39.3233 21.0452L39.3194 20.9895C39.2033 21.0825 39.0842 21.174 38.9581 21.2581C38.9508 21.2629 38.943 21.2671 38.9356 21.2718C38.5334 21.5207 38.0847 21.7145 37.5967 21.8596L37.5977 21.8606C37.0892 22.0171 36.5267 22.0882 35.9219 22.0882C34.8587 22.0881 33.9087 21.9058 33.1094 21.4964C33.1049 21.494 33.1002 21.491 33.0957 21.4886C32.3285 21.0768 31.7208 20.5221 31.3155 19.8128L31.3106 19.805C30.9232 19.1077 30.7306 18.3493 30.7305 17.5442C30.7305 16.5867 30.9768 15.7235 31.5118 15.0032L31.5147 15.0003C32.0489 14.288 32.7783 13.7718 33.6651 13.4378C33.7004 13.4241 33.7368 13.4128 33.7725 13.3997H31.8184C31.5909 13.3997 31.3745 13.3026 31.2227 13.1331C31.071 12.9636 30.9985 12.738 31.0235 12.512C31.134 11.5177 31.4719 10.6428 32.0674 9.92801L32.0694 9.92605C32.6508 9.23212 33.3799 8.71017 34.2413 8.35965L34.5616 8.23269C35.3148 7.95523 36.0978 7.81571 36.9063 7.8157C38.1126 7.8157 39.1802 8.03829 40.0655 8.53348C40.0715 8.53667 40.078 8.54003 40.084 8.54324C40.9669 9.01698 41.6408 9.69877 42.0831 10.5804L42.2354 10.9065C42.5671 11.6834 42.7227 12.5578 42.7227 13.512V21.0003ZM54.5352 8.90359C54.6742 8.80192 54.8175 8.70222 54.9678 8.60867C55.8424 8.06448 56.8859 7.81571 58.0547 7.8157C59.3522 7.8157 60.5257 8.12839 61.5469 8.77566C62.5534 9.39797 63.3306 10.2595 63.8741 11.3401C64.4383 12.414 64.711 13.6252 64.711 14.9524C64.7109 16.2798 64.4395 17.4963 63.878 18.5833L63.876 18.5823C63.3325 19.6655 62.5561 20.5293 61.5479 21.1526C60.5258 21.7845 59.3517 22.0882 58.0547 22.0882C57.2925 22.0882 56.5787 21.982 55.9229 21.7571C55.9143 21.7542 55.906 21.7506 55.8975 21.7473C55.3292 21.53 54.8127 21.2465 54.3536 20.8948L54.3399 21.0677C54.3048 21.4817 53.9585 21.8 53.543 21.8001H51.7188C51.2771 21.8001 50.9191 21.442 50.919 21.0003V3.72C50.919 3.27818 51.277 2.92021 51.7188 2.92019H53.7344C54.1762 2.92019 54.5352 3.27817 54.5352 3.72V8.90359Z" fill="#211F1A"/><path fill-rule="evenodd" clip-rule="evenodd" d="M0.103965 21.9549C-0.27964 22.9385 0.445751 24 1.50143 24H2.81387C3.42982 24 3.98316 23.6235 4.20921 23.0505L10.8608 6.19025C11.3667 4.90797 13.189 4.92965 13.6642 6.2236L14.8243 9.38235C14.9299 9.6698 14.8638 9.98667 14.7632 10.2759L11.3016 20.2258C11.2613 20.3415 11.2071 20.4518 11.14 20.5543L10.4043 21.6787C9.75146 22.6763 10.4672 24 11.6594 24H23.1112C24.1669 24 24.8923 22.9385 24.5087 21.9549L16.318 0.95494C16.0934 0.379114 15.5386 0 14.9205 0H9.69215C9.07408 0 8.51928 0.379113 8.29469 0.954939L0.103965 21.9549Z" fill="#211F1A"/></svg>
+<nav class="dock" id="dock" aria-label="Primary" data-i18n-attr="aria-label:dock.primaryAria">
+  <a href="#home" class="dock-logo" aria-label="Home" data-i18n-attr="aria-label:dock.homeAria">
+    <img src="assets/abdulbasit-dock.webp?v=4" alt="Abdulbasit Shamim" class="dock-logo-img" width="280" height="280">
   </a>
   <span class="dock-divider"></span>
   <div class="dock-links" id="dockLinks">
-    <a href="#about" class="dock-link"><span class="roll"><span class="roll-inner"><span>About</span><span>About</span></span></span></a>
-    <a href="#resume" class="dock-link"><span class="roll"><span class="roll-inner"><span>Resume</span><span>Resume</span></span></span></a>
-    <a href="#skills-tools" class="dock-link"><span class="roll"><span class="roll-inner"><span>Skills &amp; Tools</span><span>Skills &amp; Tools</span></span></span></a>
-    <a href="#reviews" class="dock-link"><span class="roll"><span class="roll-inner"><span>Reviews</span><span>Reviews</span></span></span></a>
-    <a href="#contact" class="dock-link"><span class="roll"><span class="roll-inner"><span>Contact Me</span><span>Contact Me</span></span></span></a>
+    <a href="#about" class="dock-link"><span class="roll"><span class="roll-inner"><span data-i18n="dock.about">About</span><span data-i18n="dock.about">About</span></span></span></a>
+    <a href="#skills-tools" class="dock-link"><span class="roll"><span class="roll-inner"><span data-i18n-html="dock.skills">Skills &amp; Tools</span><span data-i18n-html="dock.skills">Skills &amp; Tools</span></span></span></a>
+    <a href="#reviews" class="dock-link"><span class="roll"><span class="roll-inner"><span data-i18n="dock.reviews">Reviews</span><span data-i18n="dock.reviews">Reviews</span></span></span></a>
+    <a href="#contact" class="dock-link"><span class="roll"><span class="roll-inner"><span data-i18n="dock.contact">Contact Me</span><span data-i18n="dock.contact">Contact Me</span></span></span></a>
+    <a href="assets/Abdulbasit-Resume.pdf" target="_blank" rel="noopener" class="dock-resume-btn" data-cursor="View" aria-label="View résumé (opens in a new tab)" data-i18n-attr="aria-label:dock.resumeAria">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M5 2.5h7.5L16 6v11.5H5V2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 2.5V6h4M8 10.5h4M8 13.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span data-i18n="dock.resume">Resume</span>
+    </a>
   </div>
-  <button class="dock-burger" id="dockBurger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+  <button class="dock-burger" id="dockBurger" aria-label="Open menu" aria-expanded="false" data-i18n-attr="aria-label:dock.burgerAria"><span></span></button>
 </nav>
 
-<script src="js/script.js"></script>
+<script src="js/script.js?v=64"></script>
 </body>
 </html>

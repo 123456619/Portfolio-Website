@@ -1,0 +1,16 @@
+# Netlify response headers — long-lived caching for static assets so repeat
+# visits (especially on mobile/slower connections) don't re-download unchanged
+# files. CSS/JS are cache-busted via manual ?v=N query strings in index.html,
+# so a long max-age here is safe: bumping the version is what invalidates it.
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
